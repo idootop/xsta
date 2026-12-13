@@ -10,8 +10,7 @@ const GLOBAL_STORE = new Map<
 
 type IOptions = { silent?: boolean };
 type SetState<S = any> =
-  | (S | Partial<S>)
-  | ((prev: S) => S | Partial<S> | void);
+  (S | Partial<S>) | ((prev: S) => S | Partial<S> | void);
 
 type PlainObject = Record<any, {}>;
 const isPlainObject = (value: any) =>

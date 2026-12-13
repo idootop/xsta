@@ -1,3 +1,13 @@
+## 3.1.0
+
+- **Fixed**: Switching the key of a mounted hook (`useXState`, `useXComputed`, `XWatch`, `XMemo`) now reads the new key right away and stops following the previous one. Detail pages, list items and store switching no longer keep showing stale state.
+- **Fixed**: `XMemo` children are now rendered as part of a component instead of inside the `transform` callback, so they may use hooks (`useState`, `useMemo`, ...) and keep their state across re-renders. Rendering is still skipped while the watched value is unchanged.
+- **Fixed**: A state updated with `silent: true` is no longer shown stale by a component that re-renders for another reason.
+- **Added**: Optional equality function for `useXComputed` and `createXStore().useXComputed` (`isEqual`, defaults to shallow equality), for derived arrays or objects that should be compared by content.
+- **Added**: Store benchmarks (`pnpm bench`) covering updates, reads, notifications and subscription churn.
+- **Improved**: Smaller bundle (`index.js` 4.16 kB -> 3.88 kB) after removing redundant lookups and branches from the store and hooks.
+- **Improved**: Expanded test suite from 66 to 88 cases, including dynamic keys, the store lifecycle, error paths and custom equality.
+
 ## 3.0.0
 
 - **Breaking**: Complete rewrite of XSta v3 with simplified API and improved architecture.

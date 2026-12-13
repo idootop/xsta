@@ -1,3 +1,9 @@
+## 3.1.1
+
+- **Fixed**: `useCleanup` no longer reads `process.env.NODE_ENV` directly. Importing the library threw `ReferenceError: process is not defined` in ESM runtimes without a `process` global (browsers loading the module directly, some Deno/Bun setups). The check is now read lazily behind a `typeof process === 'undefined'` guard, the same way jotai, zustand and react-redux do it, so bundlers still fold the production branch away.
+- **Fixed**: `useCleanup` called a different number of hooks in production and development. The environment check now only branches inside the effect callbacks, so the hook order can never change at runtime.
+- **Improved**: Added tests covering the StrictMode cleanup behaviour and runtimes without a `process` global (92 cases total).
+
 ## 3.1.0
 
 - **Fixed**: Switching the key of a mounted hook (`useXState`, `useXComputed`, `XWatch`, `XMemo`) now reads the new key right away and stops following the previous one. Detail pages, list items and store switching no longer keep showing stale state.
